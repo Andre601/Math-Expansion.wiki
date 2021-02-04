@@ -1,61 +1,149 @@
-This page lists some common, but also some more advanced examples.  
-There's always an example with just numbers and one using the placeholder `%server_online%` which for simplicity reasons will always return 3 in our case.
+This page shows different examples of what you can do with the expansion.
+
+## Content
+- [Syntax](#syntax)
+- [Basic Expressions](#basic-expressions)
+- [Advanced Expressions](#advanced-expressions)
+
+----
+
+## Syntax
+The examples are always in the same Syntax, shown below in markdown:
+
+````md
+### :title
+> **Order:** :order  
+> **Syntax:** :syntax
+
+:description
+
+```yaml
+:example1 # <result>
+:example2 # <result>
+```
+````
+
+#### `:title`
+The name this type has. E.g: Addition.
+
+#### `:order`
+The type of order this is.  
+Can either be `Lose` (Order doesn't influence the result) or `Strict` (Order does influence the result).
+
+#### `:syntax`
+The expression syntax.
+
+Letters such as `n1`, `n2`, etc. are used to indicate numbers and to also be referenced in the [description](#description).
+
+#### `:description`
+A small description of the expression.
+
+#### `:example1`
+First example with basic numbers.
+
+#### `:example2`
+The second example with the `{server_online}` placeholder.  
+For the sake of simplicity does the placeholder always return 3 in the examples.
+
+----
 
 ## Basic
-### Addition (+)
-Adds multiple numbers together.  
-The order of the numbers doesn't matter.
+Basic math expressions you should already know from school.
 
-**Without placeholders**: `1+2` = 3  
-**With placeholders**: `1+{server_online}` = 4
+### Addition
+> **Order:** `Lose`  
+> **Syntax:** `n1+n2`
 
-### Subtraction (-)
-Removes x numbers from y.  
-The order **does** matter as f.e. 1-3 gives -2 while 3-1 gives 2.
+Adds `n1` to `n2`.
 
-**Without placeholders**: `3-1` = 2  
-**With placeholders**: `3+{server_online}` = 0
+```yaml
+%math_1+2%               # 3
+%math_1+{server_online}% # 4
+```
 
-### Multiplication (*)
-Multiplies x with y.  
-Order doesn't matter.
+### Subtraction
+> **Order:** `Strict`  
+> **Syntax:** `n1-n2`
 
-**Without placeholders**: `1*2` = 2  
-**With placeholders**: `1*{server_online}` = 3
+Removes `n1` from `n2`.
 
-### Division (/)
-Divides x by y.
-Order does matter here.
+```yaml
+%math_3-1%               # 2
+%math_3-{server_online}% # 0
+```
 
-**Without placeholders**: `1/2` = 0.5  
-**With placeholders**: `1/{server_online}` = 0.333...
+### Multiplication
+> **Order:** `Lose`  
+> **Syntax:** `n1*n2`
+
+Multiplies `n1` by `n2`.
+
+```yaml
+%math_1*2%               # 2
+%math_1*{server_online}% # 3
+```
+
+### Division
+> **Order:** `Strict`  
+> **Syntax:** `n1/n2`
+
+Divides `n1` by `n2`.
+
+```yaml
+%math_1/2%               # 0.5
+%math_1/{server_online}% # 0.333...
+```
 
 ### Brackets
-Brackets are used to determine which expressions should be made first.  
-Usually, does the rules prioritize multiplication and division over addition and subtraction, but by using brackets can those be prioritized.  
-It starts with the most inner bracket pair and makes its way out.
+> **Order:** `Strict`  
+> **Syntax:** `(n1+n2)-n3`
 
-**Without placeholders**: `2*(5+2)` = 14 (Only using `2*5+2` would result in 12)  
-**With placeholders**: `2*(5+{server_online})` = 16 (Only using `2*5+{server_online}` would result in 13)
+Brackets themself don't change the result but can be used to prioritize specific expressions before others.
+
+By common logic are multiplication and divisions done before addition and subtraction.  
+Putting brackets around the addition/subtraction however will prioritize it, meaning it's done before other calculations.
+
+Brackets are handled from most nested to less nested, meaning that in an expression such as `((n1-n2)+n3)*n4` will `n1-n2` be evaluated first before the result is then added to `n3` and finally multiplied by `n4`.
+
+```yaml
+%math_2*(5+2)%               # 14 (Would be 12 with 2*5+2)
+%math_2*(5+{server_online})% # 16 (Would be 13 with 2*5+{server_online})
+```
 
 ## Advanced
-**NOTE**: All special options are case sensitive!
+Below are some more enhanced/unique features offered by the expansion.  
+Note that any text displayed is case-sensitive.
 
-### Square root (SQRT)
-Gets the square root of a number.
+### Square root
+> **Order:** `Strict`  
+> **Syntax:** `SQRT(n1)`
 
-**Without placeholders**: `SQRT(4)` = 2  
-**With placeholders**: `SQRT({server_online})` = 1.732 (Roundet)
+Returns the square root of `n1`.
 
-### Remainder ([prc])
-Gets the remainder of a number.  
-Note, that we have to use `[prc]` which is a replacement for the usual `%`. This is due to how PlaceholderAPI handles placeholders.
+```yaml
+%math_SQRT(4)%               # 2
+%math_SQRT({server_online})% # 1.732 (Result roundet)
+```
 
-**Without placeholders**: `28[prc]3` = 3  
-**With placeholders**: `28[prc]{server_online}` = 1
+### Remainder
+> **Order:** `Strict`  
+> **Syntax:** `n1[prc]n2`
 
-### Power (^)
-Multiplies x by itself, takes the result and repeats this y times (`x*x*x*x*...`).
+Gets the remainder of `n1` by basically subtracting `n2` as many times as possible and then returning what is left of `n1`.  
+Note that normally you use `%` but because of how PlaceholderAPI finds and handles placeholders do we need to use `[prc]` as a workaround.
 
-**Without placeholders**: `5^4` = 625  
-**With placeholders**: `5^{server_online}` = 125
+```yaml
+%math_22[prc]4%               # 2
+%math_22[prc]{server_online}% # 1
+```
+
+### Power
+> **Order:** `Strict`  
+> **Syntax:** `n1^n2`
+
+Multiplies `n1` by itself `n2` times.
+
+```yaml
+%math_5^4%               # 625
+%math_5^{server_online}% # 125
+```
