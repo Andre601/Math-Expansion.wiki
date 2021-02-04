@@ -3,7 +3,15 @@ This page shows different examples of what you can do with the expansion.
 ## Content
 - [Syntax](#syntax)
 - [Basic Expressions](#basic-expressions)
+  - [Addition](#addition)
+  - [Subtraction](#subtraction)
+  - [Multiplication](#multiplication)
+  - [Division](#division)
+  - [Brackets](#brackets)
 - [Advanced Expressions](#advanced-expressions)
+  - [Square root](#square-root)
+  - [Remainder](#remainder)
+  - [Power](#power)
 
 ----
 
@@ -47,7 +55,7 @@ For the sake of simplicity does the placeholder always return 3 in the examples.
 
 ----
 
-## Basic
+## Basic Expressions
 Basic math expressions you should already know from school.
 
 ### Addition
@@ -110,7 +118,9 @@ Brackets are handled from most nested to less nested, meaning that in an express
 %math_2*(5+{server_online})% # 16 (Would be 13 with 2*5+{server_online})
 ```
 
-## Advanced
+----
+
+## Advanced Expressions
 Below are some more enhanced/unique features offered by the expansion.  
 Note that any text displayed is case-sensitive.
 
