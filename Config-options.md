@@ -9,6 +9,12 @@ expansions:
     Debug: false        # Since 1.0.4. Versions prior to 1.2.0 have 'off'
 ```
 
+## Content
+
+- [Precision](#precision)
+- [Rounding](#rounding)
+- [Debug](#debug)
+
 ## Precision
 This option sets how exact the expansion should return the number.  
 Note that the returned number will ALWAYS have the specified amount of decimals.
