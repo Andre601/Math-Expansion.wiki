@@ -4,18 +4,18 @@ The default setup would look like this:
 ```yaml
 expansions:
   math:
-    Precision: 3        # Since 1.0.4
+    Decimals: 3         # Since 1.4.0. Older versions had 'Precision'
     Rounding: 'half-up' # Since 1.2.0
     Debug: false        # Since 1.0.4. Versions prior to 1.2.0 have 'off'
 ```
 
 ## Content
 
-- [Precision](#precision)
+- [Decimals](#decimals)
 - [Rounding](#rounding)
 - [Debug](#debug)
 
-## Precision
+## Decimals
 This option sets how exact the expansion should return the number.  
 Note that the returned number will ALWAYS have the specified amount of decimals.
 
