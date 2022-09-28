@@ -128,7 +128,8 @@ Note that any text displayed is case-sensitive.
 > **Order:** `Strict`  
 > **Syntax:** `SQRT(n1)`
 
-Returns the square root of `n1`.
+Returns the square root of `n1`.  
+This is equal to $\sqrt{n1}$
 
 ```yaml
 %math_SQRT(4)%               # 2
@@ -140,7 +141,9 @@ Returns the square root of `n1`.
 > **Syntax:** `n1[prc]n2`
 
 Gets the remainder of `n1` by basically subtracting `n2` as many times as possible and then returning what is left of `n1`.  
-Note that normally you use `%` but because of how PlaceholderAPI finds and handles placeholders do we need to use `[prc]` as a workaround.
+Since PlaceholderAPI uses the `%` symbol to parse placeholders can we not use that in our expression, which is why the Math Expansion offers a `[prc]` placeholder instead, which gets replaced with a `%` symbol before the expression is evaluated.
+
+$n1%{n2}$
 
 ```yaml
 %math_22[prc]4%               # 2
@@ -151,7 +154,8 @@ Note that normally you use `%` but because of how PlaceholderAPI finds and handl
 > **Order:** `Strict`  
 > **Syntax:** `n1^n2`
 
-Multiplies `n1` by itself `n2` times.
+Multiplies `n1` by itself `n2` times.  
+This is equal to $n1^{n2}$
 
 ```yaml
 %math_5^4%               # 625
