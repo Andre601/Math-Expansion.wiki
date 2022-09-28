@@ -143,8 +143,6 @@ This is equal to $\sqrt{n1}$
 Gets the remainder of `n1` by basically subtracting `n2` as many times as possible and then returning what is left of `n1`.  
 Since PlaceholderAPI uses the `%` symbol to parse placeholders can we not use that in our expression, which is why the Math Expansion offers a `[prc]` placeholder instead, which gets replaced with a `%` symbol before the expression is evaluated.
 
-$n1%{n2}$
-
 ```yaml
 %math_22[prc]4%               # 2
 %math_22[prc]{server_online}% # 1
