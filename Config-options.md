@@ -4,9 +4,10 @@ The default setup would look like this:
 ```yaml
 expansions:
   math:
-    Decimals: 3         # Since 1.4.0. Older versions had 'Precision'
-    Rounding: 'half-up' # Since 1.2.0
-    Debug: false        # Since 1.0.4. Versions prior to 1.2.0 have 'off'
+    Decimals: 3             # Since 1.4.0. Older versions had 'Precision'
+    Rounding: 'half-up'     # Since 1.2.0
+    Debug: false            # Since 1.0.4. Versions prior to 1.2.0 have 'off'
+    Disable-Warnings: false # Since 2.0.1
 ```
 
 ## Content
@@ -14,6 +15,7 @@ expansions:
 - [Decimals](#decimals)
 - [Rounding](#rounding)
 - [Debug](#debug)
+- [Disable-Warnings](#disable-warnings)
 
 ## Decimals
 This option sets how exact the expansion should return the number.  
@@ -157,3 +159,13 @@ Same as [half-up](#half-up) in behaviour, but defaults to rounding towards the n
 ## Debug
 The Debug option, when enabled, will print Stacktraces in the console, when the evaluation of an expression wasn't possible.  
 It's recommended to only enable this if you know what you do or got told to enable it by the Expansion Developer.
+
+----
+
+## Disable-Warnings
+When set to true, disables all warnings looking something like this:
+```
+[00:00:00 WARN]: [PlaceholderAPI] [math] Invalid Placeholder detected!
+[00:00:00 WARN]: [PlaceholderAPI] [math] Placeholder: %math_1-%
+[00:00:00 WARN]: [PlaceholderAPI] [math] Cause: '1-' is not a valid Math Expression
+```
