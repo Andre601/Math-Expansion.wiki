@@ -4,3 +4,4 @@ Welcome to the Math-Expansion wiki!
 * [[Examples]]
 * [[Placeholders]]
 * [[Config options]]
+* [[Common Issues]
